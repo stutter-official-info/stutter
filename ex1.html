@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Breathing Lift</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .shaft { 
+            width: 80px; 
+            height: 350px; 
+            background: #dfe6e9; 
+            margin: 30px auto; 
+            border-radius: 15px; 
+            position: relative; 
+            border: 4px solid #b2bec3;
+            overflow: hidden;
+        }
+        #lift { 
+            width: 100%; 
+            height: 60px; 
+            background: var(--p); 
+            position: absolute; 
+            top: 0; 
+            left: 0;
+            transition: 6s linear; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="card">
+        <h1>Breathing Lift</h1>
+        <p>Inhale deeply, press <b>START</b> and hold a smooth <b>"M-m-m"</b> sound as the lift goes down.</p>
+        
+        <div class="shaft">
+            <div id="lift">AIR</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button class="btn btn-p" onclick="startDescent()">START EXERCISE</button>
+            <button class="btn btn-s" style="background:#b2bec3;" onclick="resetLift()">Reset Lift</button>
+            <button class="btn btn-s" onclick="finishExercise('Breathing Lift')">FINISH</button>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+
+    <script>
+        const lift = document.getElementById('lift');
+
+        function startDescent() {
+            lift.style.top = "290px"; 
+        }
+
+        function resetLift() {
+            lift.style.transition = "1s ease"; 
+            lift.style.top = "0";
+            setTimeout(() => { lift.style.transition = "6s linear"; }, 1000);
+        }
+
+        function finishExercise(name) {
+            let h = JSON.parse(localStorage.getItem('h') || "[]");
+            h.push({ 
+                n: name, 
+                d: new Date().toLocaleString('en-GB')
+            });
+            localStorage.setItem('h', JSON.stringify(h));
+            window.location.href = "progress.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Exercises</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ex-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+        }
+        .ex-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 8px solid var(--p);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .ex-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+        }
+        .num { 
+            font-weight: 900; 
+            color: #eee; 
+            font-size: 40px; 
+            margin-bottom: -20px; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <h2 style="text-align: center; margin-top: 40px;">Real Practice Program</h2>
+
+    <div class="ex-grid">
+        <div class="ex-card">
+            <div class="num">01</div>
+            <h3>Breathing Lift</h3>
+            <p>Breathing control and smooth exhalation.</p>
+            <a href="ex1.html" class="btn btn-p">Open</a>
+        </div>
+        <div class="ex-card">
+            <div class="num">02</div>
+            <h3>Karaoke</h3>
+            <p>Rhythmic reading by syllables.</p>
+            <a href="ex2.html" class="btn btn-p">Open</a>
+        </div>
+        <div class="ex-card">
+            <div class="num">03</div>
+            <h3>Breathing Hub</h3>
+            <p>Practice with difficult consonant sounds.</p>
+            <a href="ex3.html" class="btn btn-p">Open</a>
+        </div>
+        <div class="ex-card">
+            <div class="num">04</div>
+            <h3>Emotional Masks</h3>
+            <p>Role switching to overcome psychological barriers.</p>
+            <a href="ex4.html" class="btn btn-p">Open</a>
+        </div>
+        <div class="ex-card">
+            <div class="num">05</div>
+            <h3>Call</h3>
+            <p>Simulated phone conversation.</p>
+            <a href="ex5.html" class="btn btn-p">Open</a>
+        </div>
+        
+        <div class="ex-card">
+            <div class="num">06</div>
+            <h3>Topic Roulette</h3>
+            <p>Spontaneous speech on a random topic.</p>
+            <a href="ex6.html" class="btn btn-p">Open</a>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+</body>
+</html>

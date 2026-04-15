@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Stut-ter | Topic Roulette</title>
+</head>
+<body>
+     <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+    <div class="card">
+        <h1>Topic Roulette</h1>
+        <h2 id="topic" style="background: #eee; padding: 20px;">Pull the lever</h2>
+        <button class="btn btn-p" onclick="const t=['Your favorite movie','How your day went','Your hobby','Space','What you ate for breakfast']; document.getElementById('topic').innerText=t[Math.floor(Math.random()*5)]">Spin</button>
+        <p>Speak for 30 seconds without stopping!</p>
+        <button class="btn btn-s" onclick="finish('Topics')">Finish</button>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+    <script>
+        function finish(n) {
+            let h = JSON.parse(localStorage.getItem('h') || "[]");
+            h.push({ n: n, d: new Date().toLocaleString() });
+            localStorage.setItem('h', JSON.stringify(h));
+            window.location.href = "progress.html";
+        }
+    </script>
+    
+</body>
+</html>

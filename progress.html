@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | My Progress </title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stats-wrapper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 40px 5%;
+        }
+        .counter-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+            height: fit-content;
+        }
+        .big-number {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--p);
+            margin: 10px 0;
+        }
+        .table-container {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #636E72;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+        .status-tag {
+            background: #dff9fb;
+            color: #00cec9;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #b2bec3;
+        }
+    </style>
+</head>
+<body>
+     <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises</a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="stats-wrapper">
+        <div class="counter-card">
+            <h3>Total Completed</h3>
+            <div id="totalNum" class="big-number">0</div>
+            <p>exercises</p>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <button class="btn btn-s" style="background:#ff7675; width:100%;" onclick="clearData()">Clear History</button>
+        </div>
+
+        <div class="table-container">
+            <h3>Detailed Statistics</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date and Time</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="statsTable">
+                    </tbody>
+            </table>
+            <div id="emptyMsg" class="no-data" style="display:none;">
+                There is nothing here yet. Complete your first exercise!
+            </div>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+
+    <script>
+        function renderProgress() {
+            const data = JSON.parse(localStorage.getItem('h') || "[]");
+            
+            const table = document.getElementById('statsTable');
+            const total = document.getElementById('totalNum');
+            const empty = document.getElementById('emptyMsg');
+
+            total.innerText = data.length;
+
+            if (data.length === 0) {
+                empty.style.display = "block";
+                table.innerHTML = "";
+                return;
+            }
+
+            empty.style.display = "none";
+            table.innerHTML = "";
+
+            data.slice().reverse().forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.n}</strong></td>
+                    <td>${item.d}</td>
+                    <td><span class="status-tag">Completed</span></td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function clearData() {
+            if(confirm("Delete all training records?")) {
+                localStorage.removeItem('h');
+                renderProgress();
+            }
+        }
+
+        window.onload = renderProgress;
+    </script>
+</body>
+</html>

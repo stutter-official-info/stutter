@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Breathing Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .breathing-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-top: 30px; 
+        }
+        .b-card { 
+            background: #f8f9fa; 
+            padding: 30px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            border: 2px solid transparent; 
+            text-align: center;
+        }
+        .b-card:hover { 
+            border-color: var(--p); 
+            transform: translateY(-5px); 
+            background: #fff; 
+        }
+        
+        .exercise-view { 
+            display: none; 
+            text-align: center; 
+            padding: 20px; 
+        }
+
+        .box-container { 
+            width: 250px; 
+            height: 250px; 
+            margin: 0 auto; 
+            position: relative; 
+        }
+        .box-outline { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: 4px solid #f0edff; 
+            border-radius: 15px; 
+            box-sizing: border-box; 
+            z-index: 1;
+        }
+        .breathing-dot { 
+            width: 25px; 
+            height: 25px; 
+            background: var(--p); 
+            border-radius: 50%; 
+            position: absolute; 
+            top: -12.5px; 
+            left: -12.5px; 
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); 
+            z-index: 3; 
+        }
+        
+        .inner-text { 
+            position: absolute; 
+            top: 50%; left: 50%; 
+            transform: translate(-50%, -50%); 
+            font-size: 32px; 
+            font-weight: 900; 
+            color: var(--p); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            opacity: 0.2; 
+            z-index: 2; 
+            margin: 0;
+        }
+
+        .outer-text {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--p);
+            text-transform: uppercase;
+            margin: 25px 0;
+            min-height: 40px;
+        }
+        
+        @keyframes boxMovement {
+            0%   { top: -12.5px; left: -12.5px; }
+            25%  { top: -12.5px; left: 237.5px; }
+            50%  { top: 237.5px; left: 237.5px; }
+            75%  { top: 237.5px; left: -12.5px; }
+            100% { top: -12.5px; left: -12.5px; }
+        }
+        .animate-dot { 
+            animation: boxMovement 16s linear infinite; 
+        }
+
+        .visual-circle { 
+            width: 180px; 
+            height: 180px; 
+            border-radius: 50%; 
+            background: var(--p); 
+            opacity: 0.3; 
+            margin: 0 auto; 
+            transition: all 1s ease-in-out; 
+        }
+        .balloon { 
+            font-size: 100px; 
+            display: inline-block; 
+            transition: transform 1.5s ease-in-out; 
+        }
+        .lion-emoji { 
+            font-size: 80px; 
+            transition: transform 0.5s ease; 
+        }
+        .lion-glow { 
+            filter: drop-shadow(0 0 20px #FFD700); 
+            transform: scale(1.2); 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="card">
+        <div id="hub-menu">
+            <h1>Breathing Hub</h1>
+            <p>Select a technique to relax your speech muscles.</p>
+            <div class="breathing-grid">
+                <div class="b-card" onclick="openEx('box')"><h3>📦 Box</h3><small>Rhythm Control</small></div>
+                <div class="b-card" onclick="openEx('478')"><h3>🌙 4-7-8</h3><small>Deep Calm</small></div>
+                <div class="b-card" onclick="openEx('belly')"><h3>🎈 Belly</h3><small>Basic Support</small></div>
+                <div class="b-card" onclick="openEx('lion')"><h3>🦁 Lion</h3><small>Tension Release</small></div>
+            </div>
+        </div>
+
+        <div id="exercise-view" class="exercise-view">
+            <h2 id="ex-title" style="margin-bottom: 20px; color: var(--txt);"></h2>
+            
+            <div id="anim-area" style="min-height: 280px; display: flex; align-items: center; justify-content: center; position: relative;">
+                </div>
+            
+            <div id="action-text-outer" class="outer-text">READY?</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <button class="btn btn-p" id="startBtn" onclick="runEx()">START RHYTHM</button>
+                <button class="btn btn-s" style="background:#b2bec3;" onclick="backToHub()">Back to Menu</button>
+                <button class="btn btn-s" onclick="finishSession()">Finish Training</button>
+            </div>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+
+    <script>
+        let currentEx = '';
+        let textInterval;
+        let mainTimer;
+
+        function openEx(type) {
+            currentEx = type;
+            document.getElementById('hub-menu').style.display = 'none';
+            document.getElementById('exercise-view').style.display = 'block';
+            document.getElementById('startBtn').style.display = 'inline-block';
+            
+            const area = document.getElementById('anim-area');
+            const outerText = document.getElementById('action-text-outer');
+            const titles = {box: "Box Breathing", '478': "4-7-8 Technique", belly: "Belly Breathing", lion: "Lion's Breath"};
+            document.getElementById('ex-title').innerText = titles[type];
+
+            if(type === 'box') {
+        
+                outerText.style.display = 'none';
+                area.innerHTML = `<div class="box-container"><div class="box-outline"></div><div id="dot" class="breathing-dot"></div><div id="action-text-inner" class="inner-text">READY?</div></div>`;
+            } else {
+              
+                outerText.style.display = 'block';
+                outerText.innerText = 'READY?';
+                if(type === 'belly') area.innerHTML = `<div id="bal" class="balloon">🎈</div>`;
+                else if(type === 'lion') area.innerHTML = `<div id="leo" class="lion-emoji">🦁</div>`;
+                else area.innerHTML = `<div id="circle" class="visual-circle"></div>`;
+            }
+        }
+
+        function runEx() {
+            document.getElementById('startBtn').style.display = 'none';
+      
+            const txt = (currentEx === 'box') ? document.getElementById('action-text-inner') : document.getElementById('action-text-outer');
+
+            if(currentEx === 'box') {
+                document.getElementById('dot').classList.add('animate-dot');
+                const phases = ["INHALE", "HOLD", "EXHALE", "HOLD"];
+                let i = 0;
+                const updateText = () => { txt.innerText = phases[i % 4]; i++; };
+                updateText();
+                textInterval = setInterval(updateText, 4000);
+            } 
+            else if(currentEx === '478') {
+                const c = document.getElementById('circle');
+                const step = () => {
+                    txt.innerText = "Inhale (4s)"; c.style.transition = "4s linear"; c.style.transform = "scale(1.4)"; c.style.opacity = "0.8";
+                    mainTimer = setTimeout(() => {
+                        txt.innerText = "Hold (7s)";
+                        mainTimer = setTimeout(() => {
+                            txt.innerText = "Exhale (8s)"; c.style.transition = "8s linear"; c.style.transform = "scale(0.8)"; c.style.opacity = "0.2";
+                        }, 7000);
+                    }, 4000);
+                };
+                step(); mainTimer = setInterval(step, 19500);
+            }
+            else if(currentEx === 'belly') {
+                const b = document.getElementById('bal');
+                const step = () => {
+                    txt.innerText = "Inhale (Belly Out)"; b.style.transform = "scale(1.8)";
+                    mainTimer = setTimeout(() => { txt.innerText = "Exhale (Belly In)"; b.style.transform = "scale(1)"; }, 5000);
+                };
+                step(); mainTimer = setInterval(step, 10000);
+            }
+            else if(currentEx === 'lion') {
+                const l = document.getElementById('leo');
+                const step = () => {
+                    txt.innerText = "Inhale Deeply"; l.classList.remove('lion-glow');
+                    mainTimer = setTimeout(() => { 
+                        txt.innerText = "RAAAR! (Exhale)"; l.classList.add('lion-glow'); 
+                    }, 4000);
+                };
+                step(); mainTimer = setInterval(step, 8000);
+            }
+        }
+
+        function backToHub() {
+            clearInterval(textInterval);
+            clearInterval(mainTimer);
+            clearTimeout(mainTimer);
+            document.getElementById('hub-menu').style.display = 'block';
+            document.getElementById('exercise-view').style.display = 'none';
+        }
+
+        function finishSession() {
+            backToHub();
+            let h = JSON.parse(localStorage.getItem('h') || "[]");
+            h.push({ n: "Breathing Hub", d: new Date().toLocaleString('en-GB') });
+            localStorage.setItem('h', JSON.stringify(h));
+            window.location.href = "progress.html";
+        }
+    </script>
+</body>
+</html>

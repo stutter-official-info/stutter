@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | About Stuttering</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-content {
+            max-width: 900px;
+            margin: 40px auto;
+            line-height: 1.8;
+            color: #444;
+        }
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .info-section h2 {
+            color: var(--p);
+            border-bottom: 2px solid #f0edff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .highlight-box {
+            background: #f4f7fe;
+            border-left: 5px solid var(--s);
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        ul li { 
+            margin-bottom: 10px; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="about-content">
+        <div class="info-section">
+            <h2>What is stuttering?</h2>
+            <p>
+                <b>Stuttering (logoneurosis)</b> is a complex disorder of the tempo-rhythmic organization of speech. It manifests in frequent repetition or prolongation of sounds, syllables, or words, as well as in frequent pauses or hesitations that disrupt the natural flow of speech.
+            </p>
+            <div class="highlight-box">
+                "It is important to understand: stuttering is not a disease in the usual sense of the word, but a feature of how neural connections responsible for the speech cycle function."
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>How does it work physiologically?</h2>
+            <p>
+                Three systems are involved in speech: <b>respiratory, vocal, and articulatory</b>. In people who stutter, at the moment the signal is transmitted from the brain to the speech muscles, a kind of "short circuit" occurs — a speech-related spasm or blockage.
+            </p>
+            <div class="grid-info">
+                <div>
+                    <strong>Breathing blocks:</strong>
+                    <p>Interruption of exhalation, resulting in not having enough air to finish a phrase.</p>
+                </div>
+                <div>
+                    <strong>Vocal spasms:</strong>
+                    <p>Closure of the vocal cords that prevents sound from coming out.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>Myths and Reality</h2>
+            <ul>
+                <li><b>Myth:</b> Stuttering can be cured by a scare. <br><i>Reality:</i> A scare can only make it worse. Only systematic work on breathing helps.</li>
+                <li><b>Myth:</b> Stuttering is related to low intelligence. <br><i>Reality:</i> Many geniuses (Isaac Newton, Charles Darwin) stuttered. It does not affect intellectual ability.</li>
+                <li><b>Myth:</b> It's only "in your head". <br><i>Reality:</i> It is a combination of physiology and psychological tension (fear of speaking).</li>
+            </ul>
+        </div>
+
+        <div class="info-section" style="background: var(--p); color: white;">
+            <h2 style="color: white; border-color: rgba(255,255,255,0.2);">Stut-ter Methodology</h2>
+            <p>Our application uses a comprehensive approach:</p>
+            <ul style="list-style-type: none; padding: 0;">
+                <li>✅ <b>Soft start technique:</b> Exercises for smooth initiation of vowel sounds.</li>
+                <li>✅ <b>Syllable rhythm method:</b> Synchronizing speech with a visual metronome.</li>
+                <li>✅ <b>Desensitization:</b> Speech training in stressful conditions (noise, calls).</li>
+                <li>✅ <b>Psychological comfort:</b> A game-like format reduces anxiety before training.</li>
+            </ul>
+            <br>
+            <a href="exercise_list.html" class="btn btn-s" style="display: block; text-align: center; background: white; color: var(--p);">Go to Practice</a>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+</body>
+</html>

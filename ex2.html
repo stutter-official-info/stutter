@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Karaoke</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .karaoke-display {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 40px 0;
+            min-height: 120px;
+            line-height: 1.8;
+            color: #b2bec3;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        .syllable { 
+            transition: all 0.3s ease; 
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+        .word-spacing {
+            margin-right: 20px; 
+        }
+        .active-syllable { 
+            color: var(--p); 
+            transform: scale(1.15); 
+        }
+        .progress-text { 
+            font-size: 14px; 
+            color: #636E72; 
+            margin-top: 10px; 
+            font-weight: 600; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="card">
+        <h1>Karaoke</h1>
+        <p>Read each syllable out loud as it turns purple. Maintain a steady rhythm.</p>
+        
+        <div id="display" class="karaoke-display">
+            </div>
+
+        <p class="progress-text" id="progCount">Phrase 1 of 10</p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+            <button class="btn btn-p" id="startBtn" onclick="playKaraoke()">START RHYTHM</button>
+            <button class="btn btn-s" id="nextBtn" onclick="nextPhrase()" style="display:none; background: var(--s);">NEXT PHRASE</button>
+            <button class="btn btn-s" onclick="finishExercise('Syllable Karaoke')">FINISH ALL</button>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+
+    <script>
+        const phrases = [
+            ["I ", "AM ", "SPEAK-", "ING ", "SMOOTH-", "LY"],
+            ["THE ", "SKY ", "IS ", "VER-", "Y ", "BLUE"],
+            ["PRACT-", "ICE ", "MAKES ", "PER-", "FECT"],
+            ["I ", "FEEL ", "CON-", "FI-", "DENT ", "NOW"],
+            ["TO-", "DAY ", "IS ", "A ", "GOOD ", "DAY"],
+            ["READ-", "ING ", "HELPS ", "MY ", "RHYTHM"],
+            ["KEEP ", "CALM ", "AND ", "BREATHE ", "DEEP"],
+            ["WA-", "TER ", "FLOWS ", "SOFT-", "LY"],
+            ["STEP ", "BY ", "STEP ", "I ", "IM-", "PROVE"],
+            ["MY ", "VOICE ", "IS ", "STRONG ", "AND ", "CLEAR"]
+        ];
+
+        let currentIdx = 0;
+        let timer;
+
+        function loadPhrase() {
+            const display = document.getElementById('display');
+            display.innerHTML = "";
+            
+            phrases[currentIdx].forEach((syl, i) => {
+                const span = document.createElement('span');
+                span.innerText = syl;
+                span.className = "syllable";
+                
+                if (syl.endsWith(" ")) {
+                    span.classList.add("word-spacing");
+                }
+                
+                span.id = "s" + i;
+                display.appendChild(span);
+            });
+            
+            document.getElementById('progCount').innerText = `Phrase ${currentIdx + 1} of 10`;
+            document.getElementById('nextBtn').style.display = "none";
+            document.getElementById('startBtn').style.display = "inline-block";
+        }
+
+        function playKaraoke() {
+            document.getElementById('startBtn').style.display = "none";
+            let sIdx = 0;
+            const currentSyllables = phrases[currentIdx];
+
+            timer = setInterval(() => {
+                if (sIdx > 0) {
+                    document.getElementById('s' + (sIdx - 1)).classList.remove('active-syllable');
+                }
+                
+                if (sIdx < currentSyllables.length) {
+                    document.getElementById('s' + sIdx).classList.add('active-syllable');
+                    sIdx++;
+                } else {
+                 
+                    clearInterval(timer);
+                    if (currentIdx < phrases.length - 1) {
+                        document.getElementById('nextBtn').style.display = "inline-block";
+                    }
+                }
+            }, 600); 
+        }
+
+        function nextPhrase() {
+            currentIdx++;
+            loadPhrase();
+        }
+
+        function finishExercise(name) {
+            let h = JSON.parse(localStorage.getItem('h') || "[]");
+            h.push({ 
+                n: name, 
+                d: new Date().toLocaleString('en-GB') 
+            });
+            localStorage.setItem('h', JSON.stringify(h));
+            window.location.href = "progress.html";
+        }
+
+        window.onload = loadPhrase;
+    </script>
+</body>
+</html>

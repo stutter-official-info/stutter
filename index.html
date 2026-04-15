@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, #f0edff, #f4f7fe);
+        }
+        .main-logo { font-size: 80px; font-weight: 900; color: var(--p); margin-bottom: 10px; }
+        .main-logo span { color: var(--s); }
+        .slogan { font-size: 24px; color: #636E72; margin-bottom: 40px; font-weight: 300; }
+        .main-nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .nav-btns { display: flex; gap: 15px; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 60px 5%;
+            background: var(--card-bg);
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item span {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+
+        
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises</a>
+            <a href="tips.html" class="header-btn">Tips</a>
+            <a href="progress.html" class="header-btn">Progress</a>
+            <a href="about.html" class="header-btn">About Stuttering</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="main-logo">Stut-<span>ter</span></div>
+        <p class="slogan">Your path to smooth and confident speech</p>
+        
+        <div class="main-nav">
+            <a href="exercise_list.html" class="btn btn-p">Start Training</a>
+            <a href="progress.html" class="btn btn-s">View My Progress</a>
+        </div>
+    </div>
+    <section class="features-grid">
+        <div class="feature-item">
+            <span>🚀</span>
+            <h3>Modern Approach</h3>
+            <p>Interactive exercises designed by speech therapy experts.</p>
+        </div>
+        <div class="feature-item">
+            <span>📈</span>
+            <h3>Track Progress</h3>
+            <p>Monitor your improvements with detailed speech analytics.</p>
+        </div>
+        <div class="feature-item">
+            <span>💎</span>
+            <h3>Premium Tools</h3>
+            <p>Unlock advanced techniques to achieve results faster.</p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+</body>
+</html>

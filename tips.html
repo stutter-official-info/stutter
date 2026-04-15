@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stut-ter | Tips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+   
+.tips-container {
+    perspective: 1000px;
+    margin-top: 50px;
+}
+
+.tip-card {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(108, 92, 231, 0.3);
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.tip-card h2 { font-size: 18px; opacity: 0.8; text-transform: uppercase; letter-spacing: 2px; }
+.tip-card p { font-size: 26px; font-weight: 700; margin-top: 20px; line-height: 1.4; }
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.arrow-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--p);
+    color: var(--p);
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow-btn:hover { background: var(--p); color: white; }
+</style>
+<body>
+     <header>
+        <a href="index.html" class="logo" style="text-decoration:none;">Stut-<span>ter</span></a>
+        <div class="nav-btns">
+            <a href="exercise_list.html" class="header-btn">Exercises </a>
+            <a href="tips.html" class="header-btn">Tips </a>
+            <a href="progress.html" class="header-btn">Progress </a>
+            <a href="about.html" class="header-btn">About Stuttering </a>
+        </div>
+    </header>
+
+    <div class="tips-container" style="max-width: 600px; margin: 50px auto;">
+        <div class="tip-card" id="card">
+            <h2 id="tNum">Tip #1</h2>
+            <p id="tTxt">Take a deep breath before starting a sentence.</p>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="arrow-btn" onclick="move(-1)">←</button>
+            <button class="arrow-btn" onclick="move(1)">→</button>
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px; color: #b2bec3;">
+        Stut-ter Project © 2026 | Created for Technovation Girls
+    </footer>
+
+    <script>
+        const tips = [
+            "A pause before speaking is your best friend.",
+            "Breathe with your diaphragm, not your chest.",
+            "Maintain confident eye contact with your conversation partner.",
+            "Slow down your pace on difficult sounds.",
+            "Stretch vowels — they create melody.",
+            "Gently close your lips on sounds P, B, M.",
+            "If you get stuck — stop and exhale.",
+            "Your value does not depend on speech fluency.",
+            "Use gestures to set the rhythm.",
+            "Read aloud for at least 10 minutes a day.",
+            "A smile relaxes your articulation muscles.",
+            "Don't be afraid to make long pauses.",
+            "Imagine words flowing smoothly out of you.",
+            "Record your speech and track your progress.",
+            "Short sentences are easier to pronounce.",
+            "Exhale a little before starting.",
+            "Don't apologize for your stutter.",
+            "Exercise helps you control your body better.",
+            "Find your comfortable rhythm.",
+            "You are stronger than any hesitation!"
+        ];
+        let current = 0;
+        function move(dir) {
+            current = (current + dir + tips.length) % tips.length;
+            const c = document.getElementById('card');
+            c.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                document.getElementById('tNum').innerText = "Tip #" + (current + 1);
+                document.getElementById('tTxt').innerText = tips[current];
+                c.style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
